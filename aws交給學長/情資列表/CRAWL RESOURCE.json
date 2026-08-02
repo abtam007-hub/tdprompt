@@ -1,0 +1,259 @@
+{
+  "crawled": {
+    "FRED": {
+      "category": "macro",
+      "URL": "https://fred.stlouisfed.org/",
+      "CATEGORY": "macro",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "美聯儲利率、CPI、10年期實質利率等全球金融核心總經數據",
+      "FOCUS": "監控DFII10(實質利率)與WALCL(央行總資產)、各會議時間Release Calendar、Announcements",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "CME_OpenMarkets": {
+      "category": "macro",
+      "URL": "https://www.cmegroup.com/openmarkets/",
+      "CATEGORY": "macro",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "CME Group官方內容部落格，涵蓋利率/股指/能源/外匯/大宗商品市場評論文章。原本登記的CME_FedWatch工具頁是即時機率widget（無文章內容、無發布日期，靠iframe嵌入QuikStrike元件），無法用文章爬蟲抓取，實際抓取來源改為OpenMarkets部落格",
+      "FOCUS": "interest-rates分類（FOMC升降息預期相關評論）為主，其餘commodities/equity-index/energy/fx分類作為總經市場評論延伸",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "SEC": {
+      "category": "macro",
+      "URL": "https://www.sec.gov/",
+      "CATEGORY": "macro",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "SEC 官方公開會議與研討會",
+      "FOCUS": "法案推出之推行時間、最新消息內的新聞。鎖定加密貨幣相關議題(如Crypto Task Force圓桌會議、閉門會議)之逐字稿，例如:美國證券交易委員會澄清聯邦證券法對加密資產的適用性、Speeches and Statements、會議現場監控發言與後續會議紀錄，評估監控立場轉變與監管政策定調、Latest News",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "Morgan_Stanley_CRYPTOCURRENCY": {
+      "category": "news",
+      "URL": "https://www.morganstanley.com/insights/topics/cryptocurrency",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "華爾街頂級投資銀行，具備全球最強宏觀與資產配置研究能力，針對資產管理機構進場加密貨幣市場有極強導向作用",
+      "FOCUS": "大摩對BTC現貨ETF資金流入、聯準會貨幣政策對數位資產的影響，以及全球宏觀資產配置策略報告",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "JPMorgan_Chase": {
+      "category": "news",
+      "URL": "https://www.jpmorgan.com/insights/markets-and-economy",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "全球最大投資銀行之一，其CEO與研報團隊對BTC、ETH生產代幣經濟與鏈上金融(DeFi/RWA)具備極高市場影響力",
+      "FOCUS": "insights的Global Research有整年度outlook:關注小摩對加密貨幣生產價值評估(如BTC生產成本)、代幣化實體資產(RWA)發展，以及ETH升級後的機構質押數據研判。J.P. Morgan Podcasts的逐字稿",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "Goldman_Sachs": {
+      "category": "news",
+      "URL": "https://www.goldmansachs.com/insights",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "華爾街機構交易與衍生品龍頭，機構法人對沖風險的核心依據",
+      "FOCUS": "關注高盛對BTC/ETH期權市場衍生品交易量、通膨預期The Markets",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "BlackRock": {
+      "category": "news",
+      "URL": "https://www.blackrock.com/us/individual/insights",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "全球最大資產管理公司(BTC現貨ETF IBIT發行商)，其研報直接反映兆級華爾街傳統資金的配置意願",
+      "FOCUS": "關注BlackRock對BTC作為數位黃金與抗地緣政治風險資產的定位報告，以及ETF資金每日淨流入/淨流出預測",
+      "WEIGHT_TIER": "LEADING",
+      "NOTE": "Weekly market commentary: https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary | 黃金: https://www.blackrock.com/us/financial-professionals/insights/diversify-portfolio-bitcoin-gold-alternatives"
+    },
+    "CoinShares": {
+      "category": "news",
+      "URL": "https://coinshares.com/corp/insights/research-data",
+      "EXTRA_URLS": [
+        "https://coinshares.com/corp/insights/the-node",
+        "https://coinshares.com/corp/insights/knowledge"
+      ],
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "歐洲最大數位資產管理公司，每週發布Digital Asset Fund Flows是全網追蹤機構資金流向的最權威來源",
+      "FOCUS": "Market update、capital market、news 機構籌碼流向核心依據",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "Fidelity_Digital_Assets": {
+      "category": "news",
+      "URL": "https://www.fidelitydigitalassets.com/research-and-insights",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "傳統金融巨頭中最早深耕加密貨幣的機構，專門為家族基金與機構投資人提供深度論文級別研報",
+      "FOCUS": "關注富達針對BTC基本面(如S2F模型)、ETH PoS經濟模型，以及SOL/XRP等公鏈投資邏輯的季度報告",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "a16z_Crypto": {
+      "category": "news",
+      "URL": "https://a16zcrypto.com/posts/",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "全球頂級Web3風險投資機構(VC)，長期資助頂尖密碼學家與經濟學家，其研報代表加密貨幣技術與趨勢最前沿",
+      "FOCUS": "關注State of Crypto年度報告、L1/L2公鏈效能比較(ETH vs SOL)、zk-SNARKs技術應用，以及Web3代幣經濟學設計",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "Pantera_Capital": {
+      "category": "news",
+      "URL": "https://panteracapital.com/blockchain-letter/",
+      "CATEGORY": "news",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "加密貨幣領域歷史最悠久的機構級基金之一，每月Blockchain Letter是全球加密投資人必讀的行業風向標",
+      "FOCUS": "關注BTC減半週期價格預測、SOL生態系開發者成長數據，以及鏈上DeFi TVL與公鏈估值模型比較分析",
+      "WEIGHT_TIER": "LEADING"
+    },
+    "Binance_Research": {
+      "category": "news",
+      "URL": "https://www.binance.com/en/research/analysis",
+      "EXTRA_URLS": ["https://www.binance.com/en/research/projects"],
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "全球最大交易所旗下官方研究機構，高度結構化、數據客觀且涵蓋全網熱點項目的專業行業報告",
+      "FOCUS": "關注BNB Chain生態發展、SOL鏈上DEX交易量佔有率、BTC衍生品槓桿率分析，以及每月加密市場綜合宏觀報告"
+    },
+    "Blockworks": {
+      "category": "news",
+      "URL": "https://blockworks.co/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "聚焦TradFi與加密交會處的專業媒體",
+      "FOCUS": "華爾街機構對BTC/ETH ETF資金流向觀點與宏觀分析"
+    },
+    "AP_美聯社": {
+      "category": "news",
+      "URL": "https://apnews.com/hub/financial-markets",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "非營利，全球無數媒體提供第一手採訪新聞，報導客觀無商業立場操縱",
+      "FOCUS": "美國政府對加密貨幣立法進程、行政命令，加密貨幣用於商業支付與跨國結算"
+    },
+    "BlockTempo_動區動趨": {
+      "category": "news",
+      "URL": "https://www.blocktempo.com/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "台灣最具影響力的加密貨幣即時新聞平台，涵蓋全球重大市場新聞、項目最新動態、鏈上數據與事件驅動消息，適合捕捉市場熱點與短期風向。",
+      "FOCUS": "新聞標題、發佈時間、新聞正文、內文提及之加密貨幣代幣符號、熱點主題標籤"
+    },
+    "Glassnode_Insights": {
+      "category": "onchain",
+      "URL": "https://insights.glassnode.com/",
+      "CATEGORY": "onchain",
+      "LEVEL": "HIGH",
+      "REAL_TIME": false,
+      "INFO": "專業鏈上數據研究機構的週報與宏觀指標分析，提供高品質的鏈上基本面解讀。原本用RSS(insights.glassnode.com/rss/)只有最近15篇且不支援分頁，改抓首頁列表+/page/N/分頁，涵蓋2019年至今全部歷史",
+      "FOCUS": "觀察比特幣的鏈上指標（如UTXO分佈、交易所淨流入流出、長期/短期持倉成本與衍生品結構）"
+    },
+    "X_VIP_Watchlist": {
+      "category": "social",
+      "URL": "https://x.com/",
+      "CATEGORY": "media",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": true,
+      "INFO": "監控政治/商業巨頭與加密貨幣領袖的X帳號動態",
+      "FOCUS": "追蹤VIP名單發言，作為市場情緒與政策風向指標",
+      "WEIGHT_TIER": "LAGGING",
+      "ACCOUNTS": [
+        "realDonaldTrump",
+        "elonmusk",
+        "saylor",
+        "cz_binance",
+        "brian_armstrong",
+        "BlackRock"
+      ]
+    },
+    "Reddit_CryptoCurrency": {
+      "category": "social",
+      "URL": "https://www.reddit.com/r/CryptoCurrency/",
+      "CATEGORY": "#media",
+      "LEVEL": "LOW",
+      "REAL_TIME": false,
+      "INFO": "全球最大加密貨幣散戶討論社區",
+      "FOCUS": "討論度異常暴增時常作為反向頂部訊號",
+      "WEIGHT_TIER": "LAGGING"
+    },
+    "Reddit_BTC_ETH": {
+      "category": "social",
+      "URL": "https://www.reddit.com/r/Bitcoin/",
+      "CATEGORY": "#media",
+      "LEVEL": "LOW",
+      "REAL_TIME": false,
+      "INFO": "特定幣種散戶討論區，充滿盲目看多情緒(FOMO)",
+      "FOCUS": "作為極端市場情緒的輔助測試資料來源",
+      "WEIGHT_TIER": "LAGGING"
+    }
+  },
+  "not_crawled": {
+    "Messari": {
+      "category": "news",
+      "URL": "https://messari.io/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "加密領域最具權威的機構級研報數據庫，論文與季報含金量高",
+      "FOCUS": "代幣解鎖時間表(Tokenomics Unlock)與項目方國庫餘額，評估SOL/XRP長期解鎖賣壓"
+    },
+    "The_Block": {
+      "category": "news",
+      "URL": "https://www.theblock.co/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "面向機構的加密貨幣新聞網，結構化新聞與專業研究圖表",
+      "FOCUS": "加密貨幣監管政策、機構動態等事件驅動情報"
+    },
+    "Bernstein_Research": {
+      "category": "news",
+      "URL": "https://www.bernstein.com/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "華爾街知名賣方研究機構，針對加密貨幣採礦業、交易所營運與幣價目標價的研報常被彭博社與路透社引述",
+      "FOCUS": "關注BTC採礦成本(電費與算力難度)、Binance與Coinbase交易所合規進程，以及BTC牛市目標價的量化估值模型"
+    },
+    "BlockTrend_區塊勢": {
+      "category": "news",
+      "URL": "https://www.blocktrend.today/",
+      "CATEGORY": "news",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "台灣優質獨立區塊鏈趨勢媒體，專注於深度產業分析、觀念科普、監管法規與宏觀趨勢",
+      "FOCUS": "文章標題、發佈日期、內文、觀點摘要與主題標籤、監管法規趨勢"
+    },
+    "Dune_Analytics": {
+      "category": "onchain",
+      "URL": "https://dune.com/",
+      "CATEGORY": "onchain",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "社群SQL驅動的鏈上儀表板，極度靈活但需程式碼邏輯校驗",
+      "FOCUS": "查詢特定項目(如XRP/SOL鏈上DEX交易量)的客製化視覺化圖表"
+    },
+    "Nansen": {
+      "category": "onchain",
+      "URL": "https://www.nansen.ai/",
+      "CATEGORY": "onchain",
+      "LEVEL": "MEDIUM",
+      "REAL_TIME": false,
+      "INFO": "專利錢包標籤系統，追蹤機構與Smart Money動向",
+      "FOCUS": "觀察Smart Money正在買入或拋售哪種代幣，趨勢跟隨參考"
+    }
+  }
+}

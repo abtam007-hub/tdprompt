@@ -1,0 +1,475 @@
+{
+  "META": {
+    "project": "RAG 加密貨幣情資資料庫",
+    "target_coins": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "BNB",
+      "XRP"
+    ],
+    "categories": [
+      "#macro",
+      "#chain",
+      "#price",
+      "#news",
+      "#media"
+    ],
+    "value_levels": [
+      "HIGH",
+      "MEDIUM",
+      "LOW"
+    ],
+    "real_time_flag": "REAL_TIME: true=即時, false=非即時"
+  },
+  "CATEGORY_MACRO": {
+    "label": "總體經濟數據 #macro",
+    "sources": {
+      "FRED": {
+        "URL": "https://fred.stlouisfed.org/",
+        "CATEGORY": "#macro",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "美聯儲利率、CPI、10年期實質利率等全球金融核心總經數據",
+        "FOCUS": "監控DFII10(實質利率)與WALCL(央行總資產)、各會議時間Release Calendar、Announcements",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "CME_FedWatch": {
+        "URL": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
+        "CATEGORY": "#macro",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "基於真實Fed Funds期貨撮合價格，反映華爾街對利率決議的預期",
+        "FOCUS": "量化FOMC升降息概率的提前計價、TARGET",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "SEC": {
+        "URL": "https://www.sec.gov/",
+        "CATEGORY": "#macro",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "SEC 官方公開會議與研討會",
+        "FOCUS": "法案推出之推行時間、最新消息內的新聞。鎖定加密貨幣相關議題(如Crypto Task Force圓桌會議、閉門會議)之逐字稿，例如:美國證券交易委員會澄清聯邦證券法對加密資產的適用性、Speeches and Statements、會議現場監控發言與後續會議紀錄，評估監控立場轉變與監管政策定調、Latest News",
+        "WEIGHT_TIER": "LEADING"
+      }
+    }
+  },
+  "CATEGORY_CHAIN": {
+    "label": "鏈上活動資訊 #chain",
+    "sources": {
+      "Mempool_Space": {
+        "URL": "https://mempool.space/zh/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "BTC 原生區塊鏈",
+        "FOCUS": "監控BTC未確認交易池大小(Mempool Size)、當前最適Gas Fee費率預測、全網算力(Hashrate)、閃電網路(Lightning Network)容量，以及Ordinals銘文資產對BTC網路擁塞的影響",
+        "WEIGHT_TIER": "COINCIDENT",
+        "CRYPTO": "BTC"
+      },
+      "Etherscan": {
+        "URL": "https://etherscan.io/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "以太坊官方區塊瀏覽器，未經二次加工的原始交易記錄",
+        "FOCUS": "實時監控ETH鯨魚錢包大額轉帳、DeFi智能合約資金流向",
+        "CRYPTO": "ETH"
+      },
+      "Solscan": {
+        "URL": "https://solscan.io/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "Solana官方區塊瀏覽器，SOL鏈上最真實的原始交易數據",
+        "FOCUS": "追蹤SOL大戶地址資金搬移、Raydium DEX資金池流動性變化",
+        "CRYPTO": "SOL"
+      },
+      "XRPL_Services": {
+        "URL": "https://livenet.xrpl.org/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "XRP原生帳本瀏覽器，Ripple官方託管帳戶(Escrow)第一手解鎖紀錄",
+        "FOCUS": "監控Ripple每月固定解鎖XRP流向、官方錢包向交易所轉帳的潛在砸盤訊號",
+        "CRYPTO": "XRP"
+      },
+      "CryptoQuant": {
+        "URL": "https://cryptoquant.com/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "冷熱錢包資金流向追蹤，砸盤與抄底指標",
+        "FOCUS": "BTC/ETH交易所淨流入/流出量(Netflow)、MVRV RATIO看價格、SOPR",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "BscScan": {
+        "URL": "https://bscscan.com/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "BNB Chain官方區塊瀏覽器，BNB生態系所有智能合約與代幣流向",
+        "FOCUS": "監控BNB鏈上巨鯨動向、PancakeSwap大額流動性撤出與BNB Burn合約記錄"
+      },
+      "DefiLlama": {
+        "URL": "https://defillama.com/",
+        "CATEGORY": "#chain",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "開源DeFi數據聚合網，反應公鏈基本面",
+        "FOCUS": "觀察ETH、SOL、BNB鏈上總鎖倉量(TVL)與穩定幣(USDT/USDC)流入量"
+      },
+      "Dune_Analytics": {
+        "URL": "https://dune.com/",
+        "CATEGORY": "#chain",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "社群SQL驅動的鏈上儀表板，極度靈活但需程式碼邏輯校驗",
+        "FOCUS": "查詢特定項目(如XRP/SOL鏈上DEX交易量)的客製化視覺化圖表"
+      },
+      "Nansen": {
+        "URL": "https://www.nansen.ai/",
+        "CATEGORY": "#chain",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "專利錢包標籤系統，追蹤機構與Smart Money動向",
+        "FOCUS": "觀察Smart Money正在買入或拋售哪種代幣，趨勢跟隨參考"
+      },
+      "Glassnode_Insights": {
+        "URL": "https://insights.glassnode.com/rss/",
+        "CATEGORY": "#chain",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "專業鏈上數據研究機構的週報與宏觀指標分析，提供高品質的鏈上基本面解讀",
+        "FOCUS": "觀察比特幣的鏈上指標（如UTXO分佈、交易所淨流入流出、長期/短期持倉成本與衍生品結構）"
+      }
+    }
+  },
+  "CATEGORY_PRICE": {
+    "label": "價格 / 衍生品 / 技術分析 #price",
+    "sources": {
+      "Coinglass": {
+        "URL": "https://www.coinglass.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "整合全網交易所合約與衍生品數據，反映市場槓桿與清算風險",
+        "FOCUS": "合約資金費率(Funding Rate)、全網OI、爆倉地圖(Liquidation Map)、巨鯨錢包",
+        "WEIGHT_TIER": "COINCIDENT",
+        "EXTRA_URL": "https://www.coinglass.com/zh-TW/hyperliquid"
+      },
+      "Binance_API": {
+        "URL": "https://www.binance.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "全球最大現貨與衍生品交易所，最高流動性與價格發現能力",
+        "FOCUS": "BTC/ETH/SOL/BNB/XRP極高頻真實成交價格(Trades)與買賣盤深度牆(Orderbook Depth)",
+        "WEIGHT_TIER": "COINCIDENT"
+      },
+      "Kaiko_API": {
+        "URL": "https://www.kaiko.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "華爾街機構級加密金融數據供應商，L2/L3級別逐筆交易數據(Tick Data)",
+        "FOCUS": "計算5大幣種買賣價差(Bid-Ask Spread)與市場衝擊成本(Slippage)，評估流動性幹涸風險",
+        "WEIGHT_TIER": "COINCIDENT"
+      },
+      "Birdeye": {
+        "URL": "https://birdeye.so/",
+        "CATEGORY": "#price",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "專為Solana(SOL)及多鏈DEX設計的高頻數據分析與交易圖表平台，集成TradingView引擎，是SOL生態系巨鯨與Meme幣交易者的核心工具",
+        "FOCUS": "SOL生態鏈上各DEX流動性池即時K線、代幣持有人分佈(Holders Profile)、大戶巨鯨錢包追蹤(Whale Tracking)，以及Launchpad熱門新幣暴增聲量",
+        "WEIGHT_TIER": "COINCIDENT",
+        "CRYPTO": "SOL"
+      },
+      "DEX_Screener": {
+        "URL": "https://dexscreener.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "HIGH",
+        "REAL_TIME": true,
+        "INFO": "全球涵蓋鏈種最廣的DEX即時追蹤平台，專門監控各公鏈(如TRON, Solana, ETH等)代幣池的真實Buy/Sell買賣筆數、買賣力道與即時流動性池變化",
+        "FOCUS": "追蹤跨鏈代幣(如BTC/TRX等跨鏈橋資產)的即時買賣單(Buy/Sell Order Flow)、流動性池鎖定狀況(Liquidity Lock)、籌碼集中度與合約安全指標",
+        "WEIGHT_TIER": "COINCIDENT"
+      },
+      "TradingView": {
+        "URL": "https://www.tradingview.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "全球最大技術分析圖表平台，二次加工K線與技術指標(RSI, MACD)",
+        "FOCUS": "獲取市場技術面共識(如突破MA200)，屬二次衍生數據需搭配原生API"
+      },
+      "CoinGecko": {
+        "URL": "https://www.coingecko.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "全球最大獨立行情聚合平台，全市場基礎幣種資料檢索",
+        "FOCUS": "查詢BTC/ETH/SOL/BNB/XRP市值排名、全網流通量與加權平均價格"
+      },
+      "CoinMarketCap": {
+        "URL": "https://coinmarketcap.com/",
+        "CATEGORY": "#price",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "幣安旗下行情網站，涵蓋全網最廣泛幣種歷史數據",
+        "FOCUS": "查閱基礎代幣資訊與歷史每日K線回測數據"
+      }
+    }
+  },
+  "CATEGORY_NEWS": {
+    "label": "新聞 / 研報 #news",
+    "sources": {
+      "Morgan_Stanley_CRYPTOCURRENCY": {
+        "URL": "https://www.morganstanley.com/insights/topics/cryptocurrency",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "華爾街頂級投資銀行，具備全球最強宏觀與資產配置研究能力，針對資產管理機構進場加密貨幣市場有極強導向作用",
+        "FOCUS": "大摩對BTC現貨ETF資金流入、聯準會貨幣政策對數位資產的影響，以及全球宏觀資產配置策略報告",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "JPMorgan_Chase": {
+        "URL": "https://www.jpmorgan.com/insights/markets-and-economy/outlook/predictions-and-forecasts",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "全球最大投資銀行之一，其CEO與研報團隊對BTC、ETH生產代幣經濟與鏈上金融(DeFi/RWA)具備極高市場影響力",
+        "FOCUS": "insights的Global Research有整年度outlook:關注小摩對加密貨幣生產價值評估(如BTC生產成本)、代幣化實體資產(RWA)發展，以及ETH升級後的機構質押數據研判。J.P. Morgan Podcasts的逐字稿",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "Goldman_Sachs": {
+        "URL": "https://www.goldmansachs.com/insights",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "華爾街機構交易與衍生品龍頭，機構法人對沖風險的核心依據",
+        "FOCUS": "關注高盛對BTC/ETH期權市場衍生品交易量、通膨預期The Markets",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "BlackRock": {
+        "URL": "https://www.blackrock.com/us/individual/insights",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "全球最大資產管理公司(BTC現貨ETF IBIT發行商)，其研報直接反映兆級華爾街傳統資金的配置意願",
+        "FOCUS": "關注BlackRock對BTC作為數位黃金與抗地緣政治風險資產的定位報告，以及ETF資金每日淨流入/淨流出預測",
+        "WEIGHT_TIER": "LEADING",
+        "NOTE": "Weekly market commentary: https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary | 黃金: https://www.blackrock.com/us/financial-professionals/insights/diversify-portfolio-bitcoin-gold-alternatives"
+      },
+      "CoinShares": {
+        "URL": "https://coinshares.com/research",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "歐洲最大數位資產管理公司，每週發布Digital Asset Fund Flows是全網追蹤機構資金流向的最權威來源",
+        "FOCUS": "Market update、capital market、news 機構籌碼流向核心依據",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "Fidelity_Digital_Assets": {
+        "URL": "https://www.fidelitydigitalassets.com/research-and-insights",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "傳統金融巨頭中最早深耕加密貨幣的機構，專門為家族基金與機構投資人提供深度論文級別研報",
+        "FOCUS": "關注富達針對BTC基本面(如S2F模型)、ETH PoS經濟模型，以及SOL/XRP等公鏈投資邏輯的季度報告",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "a16z_Crypto": {
+        "URL": "https://a16zcrypto.com/posts/",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "全球頂級Web3風險投資機構(VC)，長期資助頂尖密碼學家與經濟學家，其研報代表加密貨幣技術與趨勢最前沿",
+        "FOCUS": "關注State of Crypto年度報告、L1/L2公鏈效能比較(ETH vs SOL)、zk-SNARKs技術應用，以及Web3代幣經濟學設計",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "Pantera_Capital": {
+        "URL": "https://panteracapital.com/blockchain-letter/",
+        "CATEGORY": "#news",
+        "LEVEL": "HIGH",
+        "REAL_TIME": false,
+        "INFO": "加密貨幣領域歷史最悠久的機構級基金之一，每月Blockchain Letter是全球加密投資人必讀的行業風向標",
+        "FOCUS": "關注BTC減半週期價格預測、SOL生態系開發者成長數據，以及鏈上DeFi TVL與公鏈估值模型比較分析",
+        "WEIGHT_TIER": "LEADING"
+      },
+      "Binance_Research": {
+        "URL": "https://research.binance.com/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "全球最大交易所旗下官方研究機構，高度結構化、數據客觀且涵蓋全網熱點項目的專業行業報告",
+        "FOCUS": "關注BNB Chain生態發展、SOL鏈上DEX交易量佔有率、BTC衍生品槓桿率分析，以及每月加密市場綜合宏觀報告"
+      },
+      "Messari": {
+        "URL": "https://messari.io/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "加密領域最具權威的機構級研報數據庫，論文與季報含金量高",
+        "FOCUS": "代幣解鎖時間表(Tokenomics Unlock)與項目方國庫餘額，評估SOL/XRP長期解鎖賣壓"
+      },
+      "The_Block": {
+        "URL": "https://www.theblock.co/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "面向機構的加密貨幣新聞網，結構化新聞與專業研究圖表",
+        "FOCUS": "加密貨幣監管政策、機構動態等事件驅動情報"
+      },
+      "CoinDesk": {
+        "URL": "https://www.coindesk.com/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "全球最大原生加密媒體之一，時效性強具審核機制",
+        "FOCUS": "即時Web3產業重大事件、機構入場與法規動態"
+      },
+      "Blockworks": {
+        "URL": "https://blockworks.co/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "聚焦TradFi與加密交會處的專業媒體",
+        "FOCUS": "華爾街機構對BTC/ETH ETF資金流向觀點與宏觀分析"
+      },
+      "Reuters": {
+        "URL": "https://www.reuters.com/business/finance/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "前三大跨國多媒體新聞通訊社，有公信力的新聞平台",
+        "FOCUS": "關注五大幣種相關資料"
+      },
+      "AP_美聯社": {
+        "URL": "https://apnews.com/hub/financial-markets",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "非營利，全球無數媒體提供第一手採訪新聞，報導客觀無商業立場操縱",
+        "FOCUS": "美國政府對加密貨幣立法進程、行政命令，加密貨幣用於商業支付與跨國結算"
+      },
+      "Bernstein_Research": {
+        "URL": "https://www.bernstein.com/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "華爾街知名賣方研究機構，針對加密貨幣採礦業、交易所營運與幣價目標價的研報常被彭博社與路透社引述",
+        "FOCUS": "關注BTC採礦成本(電費與算力難度)、Binance與Coinbase交易所合規進程，以及BTC牛市目標價的量化估值模型"
+      },
+      "BlockTrend_區塊勢": {
+        "URL": "https://www.blocktrend.today/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "台灣優質獨立區塊鏈趨勢媒體，專注於深度產業分析、觀念科普、監管法規與宏觀趨勢",
+        "FOCUS": "文章標題、發佈日期、內文、觀點摘要與主題標籤、監管法規趨勢）"
+      },
+      "BlockTempo_動區動趨": {
+        "URL": "https://www.blocktempo.com/",
+        "CATEGORY": "#news",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": false,
+        "INFO": "台灣最具影響力的加密貨幣即時新聞平台，涵蓋全球重大市場新聞、項目最新動態、鏈上數據與事件驅動消息，適合捕捉市場熱點與短期風向。",
+        "FOCUS": "新聞標題、發佈時間、新聞正文、內文提及之加密貨幣代幣符號、熱點主題標籤"
+      }
+    }
+  },
+  "CATEGORY_MEDIA": {
+    "label": "社群 / 情緒指標 #media",
+    "sources": {
+      "X_SuperNodes": {
+        "URL": "https://x.com/",
+        "CATEGORY": "#media",
+        "LEVEL": "MEDIUM",
+        "REAL_TIME": true,
+        "INFO": "Trump等關鍵名人/機構動態，因為是川普",
+        "FOCUS": "設立VIP監控名單(@elonmusk, @realDonaldTrump)",
+        "WEIGHT_TIER": "LAGGING",
+        "NOTE": "Trump為中/高價值"
+      },
+
+      "X_General": {
+        "URL": "https://x.com/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": true,
+        "INFO": "消息第一發源地，但99%為情緒雜訊與假消息",
+        "FOCUS": "僅用於黑天鵝與迷因爆發的情緒分析，設VIP監控名單(@SECGov)",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "Reddit_CryptoCurrency": {
+        "URL": "https://www.reddit.com/r/CryptoCurrency/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": false,
+        "INFO": "全球最大加密貨幣散戶討論社區",
+        "FOCUS": "討論度異常暴增時常作為反向頂部訊號",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "Reddit_BTC_ETH": {
+        "URL": "https://www.reddit.com/r/Bitcoin/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": false,
+        "INFO": "特定幣種散戶討論區，充滿盲目看多情緒(FOMO)",
+        "FOCUS": "作為極端市場情緒的輔助測試資料來源",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "Google_Trends": {
+        "URL": "https://trends.google.com/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": false,
+        "INFO": "反映圈外大眾對Bitcoin等關鍵字搜尋興趣，極度滯後指標",
+        "FOCUS": "牛市頂部驗證：圈外搜尋量創歷史新高通常預示牛市末期散戶全面接盤",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "LunarCrush": {
+        "URL": "https://lunarcrush.com/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": true,
+        "INFO": "將Twitter與Reddit聲量量化為Social Score的工具，雜訊較高",
+        "FOCUS": "監控山寨幣(Altcoins)短期社群熱度暴增狀況",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "Threads": {
+        "URL": "https://www.threads.net/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": false,
+        "INFO": "新興社群平台，討論內容多為散戶主觀心得，缺乏結構化數據",
+        "FOCUS": "輔助觀察亞洲與年輕散戶族群的討論熱度",
+        "WEIGHT_TIER": "LAGGING"
+      },
+      "Telegram": {
+        "URL": "https://telegram.org/",
+        "CATEGORY": "#media",
+        "LEVEL": "LOW",
+        "REAL_TIME": true,
+        "INFO": "充斥帶單老師、報牌群組與詐騙訊息，數據品質極低",
+        "FOCUS": "僅用於極端炒作市場中觀察報牌群組的熱門幣種覆蓋率",
+        "WEIGHT_TIER": "LAGGING"
+      }
+    }
+  },
+  "USER_TEMPLATE": {
+    "_INSTRUCTION": "複製此模板並填入資料，新增至對應的 CATEGORY 區塊中",
+    "TEMPLATE": {
+      "URL": "",
+      "CATEGORY": "#macro | #chain | #price | #news | #media",
+      "LEVEL": "HIGH | MEDIUM | LOW",
+      "REAL_TIME": true,
+      "INFO": "選擇理由（一句話說明為什麼選這個源）",
+      "FOCUS": "關注價值（具體要看什麼數據）",
+      "WEIGHT_TIER": "LEADING | COINCIDENT | LAGGING | (留空)",
+      "NOTE": "備註（付費/登入/限制等）",
+      "CRYPTO": "原生區塊鏈"
+    }
+  }
+}
